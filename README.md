@@ -78,6 +78,6 @@ For complete protocol specifications, handshake diagrams, cryptographic label re
 
 ## License
 
-This software is licensed under the **PolyForm Strict License 1.0.0**. See the [LICENSE](LICENSE) file for full terms and conditions.
+This software is licensed under the **PolyForm Strict License 1.0.0**. See the [LICENSE] file for full terms and conditions.
 
 Copyright © 2026 Xaoc Industries Inc.
