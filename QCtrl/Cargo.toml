@@ -1,0 +1,36 @@
+[package]
+name = "qctrl"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.8", features = ["json", "macros"] }
+base64 = "0.22"
+hex = "0.4"
+hmac = "0.12"
+lettre = { version = "0.11", default-features = false, features = ["builder", "hostname", "smtp-transport", "tokio1", "tokio1-rustls", "ring", "webpki-roots"] }
+ml-dsa = "=0.1.1"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "macros"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "sync", "time"] }
+tower-http = { version = "0.6", features = ["limit", "timeout", "trace", "cors"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+qtls = { path = "qtls", features = ["server"] }
+rustls-pki-types = { version = "1.16", features = ["std"] }
+tokio-rustls = { version = "0.26", default-features = false }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+tower = { version = "0.5", features = ["util"] }
+getrandom = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+strip = "symbols"
+codegen-units = 1
+panic = "abort"
+incremental = false
+debug = 0

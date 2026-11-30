@@ -1,0 +1,27 @@
+[package]
+name = "qtls"
+version = "1.0.0"
+edition = "2021"
+description = "CrosLink TLS: a pure-Rust rustls crypto provider (ML-KEM-1024, ML-DSA-87, AES-256-GCM) and the private QCtrl CA tooling. Identical copy in QNyx, QCore and QCtrl."
+publish = false
+
+[features]
+default = []
+server = ["dep:x25519-dalek", "dep:p256", "dep:p384"]
+
+[dependencies]
+rustls = { version = "0.23.46", default-features = false, features = ["std", "custom-provider"] }
+rustls-pki-types = { version = "1.16", features = ["std"] }
+ml-kem = { version = "=0.3.2", default-features = false, features = ["alloc", "getrandom", "zeroize"] }
+ml-dsa = { version = "=0.1.1", default-features = false, features = ["alloc", "getrandom", "zeroize"] }
+aes-gcm = { version = "0.10.3", default-features = false, features = ["aes", "alloc", "zeroize"] }
+sha2 = "0.10"
+hmac = "0.12"
+getrandom = "0.3"
+zeroize = "1"
+x25519-dalek = { version = "2", optional = true, features = ["static_secrets", "zeroize"] }
+p256 = { version = "0.13", optional = true, default-features = false, features = ["ecdh", "ecdsa", "pkcs8", "std"] }
+p384 = { version = "0.13", optional = true, default-features = false, features = ["ecdh", "ecdsa", "pkcs8", "std"] }
+
+[dev-dependencies]
+rustls = { version = "0.23.46", default-features = false, features = ["std", "custom-provider"] }

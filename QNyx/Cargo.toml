@@ -1,0 +1,52 @@
+[package]
+name = "qnyx"
+version = "1.0.0"
+edition = "2021"
+authors = ["Xaoc Industries Inc."]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "qnyx"
+path = "src/main.rs"
+
+[dependencies]
+libc = { version = "0.2", default-features = false }
+anyhow = "1.0"
+crossbeam = "0.8.4"
+aes-gcm = { version = "0.10.3", features = ["zeroize"] }
+aes = { version = "0.8", default-features = false, features = ["zeroize"] }
+ghash = { version = "0.5", default-features = false, features = ["zeroize"] }
+polyval = { version = "0.6", default-features = false, features = ["zeroize"] }
+rand = "0.9.2"
+rand_chacha = "0.9.0"
+sha2 = "0.10"
+hmac = "0.12"
+sha3 = "0.10"
+socket2 = "0.6.4"
+zeroize = "1.9.0"
+ml-dsa = { version = "=0.1.1", default-features = false, features = ["alloc", "getrandom", "zeroize"] }
+ml-kem = { version = "=0.3.2", default-features = false, features = ["alloc", "getrandom", "zeroize"] }
+rand_cover = { package = "rand", version = "0.10.2" }
+chacha20_cover = { package = "chacha20", version = "0.10.2", features = ["rng", "zeroize"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider"] }
+qtls = { path = "qtls" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+toml = { version = "0.8", default-features = false, features = ["parse"] }
+base64 = { version = "0.22", default-features = false, features = ["alloc", "std"] }
+hex = { version = "0.4", default-features = false, features = ["alloc"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+strip = "symbols"
+codegen-units = 1
+panic = "abort"
+rpath = false
+incremental = false
+debug = 0

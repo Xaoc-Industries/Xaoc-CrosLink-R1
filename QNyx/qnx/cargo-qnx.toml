@@ -1,0 +1,13 @@
+[target.aarch64-unknown-qnx]
+linker = "qcc"
+rustflags = [
+  "-C", "link-arg=-Vgcc_ntoaarch64le_cxx",
+  "--cfg", "aes_armv8", "--cfg", "polyval_armv8",
+  "-C", "target-feature=+aes",
+]
+
+[patch.crates-io]
+socket2      = { path = "qnx/patches/socket2-0.6.5" }
+getrandom    = { path = "qnx/patches/getrandom-0.4.3" }
+getrandom03  = { path = "qnx/patches/getrandom-0.3.4", package = "getrandom" }
+getrandom02  = { path = "qnx/patches/getrandom-0.2.17", package = "getrandom" }
